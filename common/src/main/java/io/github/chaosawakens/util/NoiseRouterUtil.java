@@ -1,11 +1,19 @@
 package io.github.chaosawakens.util;
 
+import io.github.chaosawakens.common.registry.CADensityFunctions;
+import io.github.chaosawakens.common.registry.CANoiseParameters;
+import io.github.chaosawakens.common.worldgen.config.mining_paradise.MiningParadiseDimensionConfig;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
+import java.util.function.Supplier;
 import java.util.stream.Stream;
+
+import static net.minecraft.world.level.levelgen.NoiseRouterData.slide;
 
 public final class NoiseRouterUtil {
 
@@ -91,5 +99,27 @@ public final class NoiseRouterUtil {
         DensityFunction finalDensity = DensityFunctions.lerp(bottomSlideAlpha, bottomSlideTarget, densityWithTopSlide);
 
         return finalDensity;
+    }
+
+    public static NoiseRouter caves(BootstapContext<NoiseGeneratorSettings> regCtx, HolderGetter<NormalNoise.NoiseParameters> pNoiseParameters) {
+        return noNewCaves(regCtx, pNoiseParameters, slideNetherLike(regCtx.lookup(Registries.DENSITY_FUNCTION), -70, 364));
+    }
+
+    private static NoiseRouter noNewCaves(BootstapContext<NoiseGeneratorSettings> regCtx, HolderGetter<NormalNoise.NoiseParameters> pNoiseParameters, DensityFunction netherSlide) {
+        DensityFunction densityfunction = CADensityFunctions.getWrappedDensityFunctionHolder(regCtx, CADensityFunctions.SHIFT_X);
+        DensityFunction densityfunction1 = CADensityFunctions.getWrappedDensityFunctionHolder(regCtx, CADensityFunctions.SHIFT_Z);
+        DensityFunction densityfunction2 = DensityFunctions.shiftedNoise2d(densityfunction, densityfunction1, 0.25D, pNoiseParameters.getOrThrow(Noises.TEMPERATURE));
+        DensityFunction densityfunction3 = DensityFunctions.shiftedNoise2d(densityfunction, densityfunction1, 0.25D, pNoiseParameters.getOrThrow(Noises.VEGETATION));
+        DensityFunction densityfunction4 = postProcess(netherSlide);
+        return new NoiseRouter(DensityFunctions.zero(), DensityFunctions.zero(), DensityFunctions.zero(), DensityFunctions.zero(), densityfunction2, densityfunction3, DensityFunctions.zero(), DensityFunctions.zero(), DensityFunctions.zero(), DensityFunctions.zero(), DensityFunctions.zero(), densityfunction4, DensityFunctions.zero(), DensityFunctions.zero(), DensityFunctions.zero());
+    }
+
+    public static DensityFunction postProcess(DensityFunction pDensityFunction) {
+        DensityFunction densityfunction = DensityFunctions.blendDensity(pDensityFunction);
+        return DensityFunctions.mul(DensityFunctions.interpolated(densityfunction), DensityFunctions.constant(0.64D)).squeeze();
+    }
+
+    public static DensityFunction slideNetherLike(HolderGetter<DensityFunction> pDensityFunctions, int pMinY, int pMaxY) {
+        return slide(NoiseRouterData.getFunction(pDensityFunctions, NoiseRouterData.BASE_3D_NOISE_NETHER), pMinY, pMaxY, 24, 0, 0.9375D, -8, 24, 2.5D);
     }
 }

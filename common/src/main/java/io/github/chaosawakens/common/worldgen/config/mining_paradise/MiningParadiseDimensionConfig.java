@@ -4,10 +4,9 @@ import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Pair;
 import io.github.chaosawakens.common.registry.*;
 import io.github.chaosawakens.common.worldgen.chunk_gen.chunk.OptimizedNoiseBasedChunkGenerator;
+import io.github.chaosawakens.common.worldgen.config.CASurfaceRules;
 import io.github.chaosawakens.common.worldgen.config.base.DimensionLevelStemConfig;
 import io.github.chaosawakens.common.worldgen.config.mining_paradise.biome.MiningParadiseBiomeBuilder;
-import io.github.chaosawakens.util.NoiseRouterUtil;
-import io.github.chaosawakens.util.WorldGenUtil;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
@@ -89,7 +88,8 @@ public class MiningParadiseDimensionConfig implements DimensionLevelStemConfig {
     }
 
     public static SurfaceRules.RuleSource createMiningParadiseSurfaceRules() {
-        SurfaceRules.RuleSource defaultSurfaceRuleSource = SurfaceRules.sequence(CASurfaceRules.ADD_GRASS_BLOCK_TOP, CASurfaceRules.ADD_DIRT_LAYER, CASurfaceRules.ADD_GLOOMSTONE_LAYER);
+        // Order is important here: bottom to top
+        SurfaceRules.RuleSource defaultSurfaceRuleSource = SurfaceRules.sequence(CASurfaceRules.ADD_GLOOMSTONE_LAYER, CASurfaceRules.ADD_GRASS_BLOCK_TOP);
         SurfaceRules.RuleSource stalagmiteValleySurfaceRuleSource = CASurfaceRules.ADD_GLOOMSTONE_LAYER;
 
         SurfaceRules.RuleSource stalagmiteValleyRuleSource = SurfaceRules.ifTrue(SurfaceRules.isBiome(CABiomes.DENSE_MOUNTAINS.get()), stalagmiteValleySurfaceRuleSource);
@@ -104,10 +104,10 @@ public class MiningParadiseDimensionConfig implements DimensionLevelStemConfig {
     }
 
     protected static NoiseRouter createMiningParadiseNoiseRouter(BootstapContext<NoiseGeneratorSettings> regCtx) {
-        DensityFunction aquiferBarrier = DensityFunctions.noise(regCtx.lookup(Registries.NOISE).getOrThrow(CANoiseParameters.AQUIFER_BARRIER.get()), (double) 0.5F);
-        DensityFunction fluidFloodedness = DensityFunctions.noise(regCtx.lookup(Registries.NOISE).getOrThrow(CANoiseParameters.AQUIFER_FLUID_LEVEL_FLOODEDNESS.get()), 0.47);
-        DensityFunction fluidSpread = DensityFunctions.noise(regCtx.lookup(Registries.NOISE).getOrThrow(CANoiseParameters.AQUIFER_FLUID_LEVEL_SPREAD.get()), 0.415);
-        DensityFunction aquiferLava = DensityFunctions.noise(regCtx.lookup(Registries.NOISE).getOrThrow(CANoiseParameters.AQUIFER_LAVA.get()), 0.39);
+        DensityFunction aquiferBarrier = DensityFunctions.mul(DensityFunctions.constant(10), DensityFunctions.add(DensityFunctions.constant(0.75), DensityFunctions.noise(regCtx.lookup(Registries.NOISE).getOrThrow(CANoiseParameters.AQUIFER_BARRIER.get()), 0.5D, 0.5D)));
+        DensityFunction fluidFloodedness = DensityFunctions.noise(regCtx.lookup(Registries.NOISE).getOrThrow(CANoiseParameters.AQUIFER_FLUID_LEVEL_FLOODEDNESS.get()), 0.5D, 2.0D);
+        DensityFunction fluidSpread = DensityFunctions.noise(regCtx.lookup(Registries.NOISE).getOrThrow(CANoiseParameters.AQUIFER_FLUID_LEVEL_SPREAD.get()), 2.0D, 2.0D);
+        DensityFunction aquiferLava = DensityFunctions.noise(regCtx.lookup(Registries.NOISE).getOrThrow(CANoiseParameters.AQUIFER_LAVA.get()), 1.0D);
         DensityFunction shiftX = CADensityFunctions.getWrappedDensityFunctionHolder(regCtx, CADensityFunctions.SHIFT_X);
         DensityFunction shiftZ = CADensityFunctions.getWrappedDensityFunctionHolder(regCtx, CADensityFunctions.SHIFT_Z);
         DensityFunction shiftedTemperature = DensityFunctions.shiftedNoise2d(shiftX, shiftZ, 0.5D, regCtx.lookup(Registries.NOISE).getOrThrow(Noises.TEMPERATURE));
@@ -121,32 +121,89 @@ public class MiningParadiseDimensionConfig implements DimensionLevelStemConfig {
         DensityFunction terrainFactor = CADensityFunctions.getWrappedDensityFunctionHolder(regCtx, CADensityFunctions.MINING_PARADISE_FACTOR);
         DensityFunction terrainDepth = CADensityFunctions.getWrappedDensityFunctionHolder(regCtx, CADensityFunctions.MINING_PARADISE_DEPTH);
         DensityFunction continentRidges = CADensityFunctions.getWrappedDensityFunctionHolder(regCtx, CADensityFunctions.MINING_PARADISE_RIDGES);
+        DensityFunction slopedCheese = CADensityFunctions.getWrappedDensityFunctionHolder(regCtx, CADensityFunctions.MINING_PARADISE_SLOPED_CHEESE);
+        DensityFunction entrances = CADensityFunctions.getWrappedDensityFunctionHolder(regCtx, CADensityFunctions.MINING_PARADISE_ENTRANCES);
+        DensityFunction spaghetti = CADensityFunctions.getWrappedDensityFunctionHolder(regCtx, CADensityFunctions.MINING_PARADISE_SPAGHETTI_2D);
+        DensityFunction spaghettiRoughness = CADensityFunctions.getWrappedDensityFunctionHolder(regCtx, CADensityFunctions.MINING_PARADISE_SPAGHETTI_ROUGHNESS);
+        DensityFunction pillars = CADensityFunctions.getWrappedDensityFunctionHolder(regCtx, CADensityFunctions.MINING_PARADISE_PILLARS);
+        DensityFunction noodle = CADensityFunctions.getWrappedDensityFunctionHolder(regCtx, CADensityFunctions.MINING_PARADISE_NOODLE);
+
+
         DensityFunction initialLandDensity =
-                DensityFunctions.add(DensityFunctions.constant(0.1171875F),
-                        DensityFunctions.mul( DensityFunctions.yClampedGradient(-128, -118, 0D, 1D),
-                                DensityFunctions.add(DensityFunctions.constant(-0.1171875F),
-                                        DensityFunctions.add(DensityFunctions.constant(-0.078125F),
-                                                DensityFunctions.mul(DensityFunctions.yClampedGradient(338, 364, 1D, 0D),
-                                                        DensityFunctions.add(DensityFunctions.constant(0.078125F),
-                                                                DensityFunctions.add(DensityFunctions.constant(-0.703125F),
-                                                                     DensityFunctions.mul(DensityFunctions.constant(4F),
-                                                                            DensityFunctions.mul(terrainDepth,
-                                                                                    DensityFunctions.cache2d(terrainFactor)
-                                                                                    ).quarterNegative()
-                                                                                )
-                                                                            ).clamp(-128, 96)
-                                                                    )
-                                                            )
-                                                    )
-                                            )
-                                     )
-                            );
-        DensityFunction finalLandDensity = DensityFunctions.mul(DensityFunctions.interpolated(DensityFunctions.blendDensity(initialLandDensity)), DensityFunctions.constant(2.0D)).squeeze();
+                DensityFunctions.add(
+                        DensityFunctions.constant(0.1171875F),
+                        DensityFunctions.mul(
+                                DensityFunctions.yClampedGradient(-128, -104, 0D, 1D),
+                                DensityFunctions.add(
+                                        DensityFunctions.constant(-0.1171875F),
+                                        DensityFunctions.add(
+                                                DensityFunctions.constant(-0.078125F),
+                                                DensityFunctions.mul(
+                                                        DensityFunctions.yClampedGradient(338, 364, 1D, 0D),
+                                                        DensityFunctions.add(
+                                                                DensityFunctions.constant(0.078125F),
+                                                                slopedCheese)
+                                                ).clamp(-128, 92)
+                                        ))
+                        ));
+        DensityFunction finalLandDensity = DensityFunctions.min(
+                DensityFunctions.mul(
+                        DensityFunctions.constant(0.64),
+                DensityFunctions.interpolated(
+                        DensityFunctions.blendDensity(
+                                DensityFunctions.add(DensityFunctions.constant(0.1171875F),
+                                        DensityFunctions.mul( DensityFunctions.yClampedGradient(-128, -104, 0D, 1D),
+                                                DensityFunctions.add(DensityFunctions.constant(-0.1171875F),
+                                                        DensityFunctions.add(DensityFunctions.constant(-0.078125F),
+                                                                DensityFunctions.mul(DensityFunctions.yClampedGradient(338, 364, 1D, 0D),
+                                                                        DensityFunctions.add(DensityFunctions.constant(0.078125F),
+                                                                                DensityFunctions.rangeChoice(
+                                                                                        slopedCheese, -3, 0.6,
+                                                                                        DensityFunctions.min(
+                                                                                                slopedCheese, DensityFunctions.mul(
+                                                                                                        DensityFunctions.constant(5), entrances)), DensityFunctions.max(
+                                                                                                                DensityFunctions.min(
+                                                                                                                        DensityFunctions.min(
+                                                                                                                                DensityFunctions.add(
+                                                                                                                                        DensityFunctions.mul(
+                                                                                                                                                DensityFunctions.constant(4),
+                                                                                                                                                DensityFunctions.noise(
+                                                                                                                                                        regCtx.lookup(Registries.NOISE).getOrThrow(CANoiseParameters.CAVE_LAYER.get()), 1, 8)),
+                                                                                                                                        DensityFunctions.add(
+                                                                                                                                                        DensityFunctions.add(
+                                                                                                                                                                DensityFunctions.constant(0.27),
+                                                                                                                                                                DensityFunctions.noise(regCtx.lookup(Registries.NOISE).getOrThrow(CANoiseParameters.CAVE_CHEESE.get()), 1, 0.666)
+                                                                                                                                                        ).clamp(-0.25,0.75),
+                                                                                                                                                DensityFunctions.add(
+                                                                                                                                                        DensityFunctions.constant(1.5),
+                                                                                                                                                                DensityFunctions.mul(
+                                                                                                                                                                        DensityFunctions.constant(-0.64),
+                                                                                                                                                                        slopedCheese))
+                                                                                                                                                        .clamp(-0.05, 0)
+                                                                                                                                        )),
+                                                                                                                                entrances),
+                                                                                                                        DensityFunctions.add(
+                                                                                                                                spaghetti,
+                                                                                                                                spaghettiRoughness)),
+                                                                                                DensityFunctions.rangeChoice(
+                                                                                                        pillars,
+                                                                                                        -1,
+                                                                                                        0.03,
+                                                                                                        DensityFunctions.constant(-1),
+                                                                                                        pillars)
+                                                                                        ))
+                                                                        ))
+                                                        ))
+                                        ))
+                        ))
+                ).squeeze(),
+                noodle
+        );
 
         return new NoiseRouter(
                 aquiferBarrier,
-                fluidFloodedness,
-                fluidSpread,
+                DensityFunctions.zero(),
+                DensityFunctions.zero(),
                 aquiferLava,
                 shiftedTemperature,
                 shiftedVegetation,

@@ -3,6 +3,7 @@ package io.github.chaosawakens;
 import io.github.chaosawakens.api.entity.EntityTypePropertyWrapper;
 import io.github.chaosawakens.datagen.*;
 import io.github.chaosawakens.events.common.ChaosAwakensForgeCommonMiscEvents;
+import io.github.chaosawakens.registry.CASurfaceRuleRegistryImpl;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -36,7 +37,10 @@ public class ChaosAwakensForge {
     public static void onFMLCommonSetupEvent(FMLCommonSetupEvent event) {
         ChaosAwakens.deferredSetup();
 
-        event.enqueueWork(ForgeVanillaIntegration::handleVanillaIntegration);
+        event.enqueueWork(() -> {
+            CASurfaceRuleRegistryImpl.registerDenseDirtRule(event);
+            ForgeVanillaIntegration.handleVanillaIntegration();
+        });
     }
 
     @SubscribeEvent

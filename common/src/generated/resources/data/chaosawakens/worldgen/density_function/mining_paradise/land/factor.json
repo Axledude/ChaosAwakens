@@ -1073,266 +1073,6 @@
                             {
                               "derivative": 0.0,
                               "location": -0.2,
-                              "value": 0.15
-                            },
-                            {
-                              "derivative": 0.0,
-                              "location": 0.2,
-                              "value": 0.18
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "derivative": 0.0,
-                        "location": -0.5,
-                        "value": {
-                          "coordinate": "chaosawakens:mining_paradise/land/ridges",
-                          "points": [
-                            {
-                              "derivative": 0.0,
-                              "location": -0.05,
-                              "value": 0.15
-                            },
-                            {
-                              "derivative": 0.0,
-                              "location": 0.05,
-                              "value": 0.19
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "derivative": 0.0,
-                        "location": -0.35,
-                        "value": {
-                          "coordinate": "chaosawakens:mining_paradise/land/ridges",
-                          "points": [
-                            {
-                              "derivative": 0.0,
-                              "location": -0.2,
-                              "value": 0.15
-                            },
-                            {
-                              "derivative": 0.0,
-                              "location": 0.2,
-                              "value": 0.18
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "derivative": 0.0,
-                        "location": -0.25,
-                        "value": {
-                          "coordinate": "chaosawakens:mining_paradise/land/ridges",
-                          "points": [
-                            {
-                              "derivative": 0.0,
-                              "location": -0.2,
-                              "value": 0.15
-                            },
-                            {
-                              "derivative": 0.0,
-                              "location": 0.2,
-                              "value": 0.18
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "derivative": 0.0,
-                        "location": -0.1,
-                        "value": {
-                          "coordinate": "chaosawakens:mining_paradise/land/ridges",
-                          "points": [
-                            {
-                              "derivative": 0.0,
-                              "location": -0.05,
-                              "value": 0.19
-                            },
-                            {
-                              "derivative": 0.0,
-                              "location": 0.05,
-                              "value": 0.15
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "derivative": 0.0,
-                        "location": 0.03,
-                        "value": {
-                          "coordinate": "chaosawakens:mining_paradise/land/ridges",
-                          "points": [
-                            {
-                              "derivative": 0.0,
-                              "location": -0.2,
-                              "value": 0.15
-                            },
-                            {
-                              "derivative": 0.0,
-                              "location": 0.2,
-                              "value": 0.18
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "derivative": 0.0,
-                        "location": 0.05,
-                        "value": {
-                          "coordinate": "chaosawakens:mining_paradise/land/ridges_folded",
-                          "points": [
-                            {
-                              "derivative": 0.0,
-                              "location": 0.45,
-                              "value": {
-                                "coordinate": "chaosawakens:mining_paradise/land/ridges",
-                                "points": [
-                                  {
-                                    "derivative": 0.0,
-                                    "location": -0.2,
-                                    "value": 0.15
-                                  },
-                                  {
-                                    "derivative": 0.0,
-                                    "location": 0.2,
-                                    "value": 0.18
-                                  }
-                                ]
-                              }
-                            },
-                            {
-                              "derivative": 0.0,
-                              "location": 0.7,
-                              "value": 0.42000002
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "derivative": 0.0,
-                        "location": 0.4,
-                        "value": {
-                          "coordinate": "chaosawakens:mining_paradise/land/ridges_folded",
-                          "points": [
-                            {
-                              "derivative": 0.0,
-                              "location": 0.45,
-                              "value": {
-                                "coordinate": "chaosawakens:mining_paradise/land/ridges",
-                                "points": [
-                                  {
-                                    "derivative": 0.0,
-                                    "location": -0.2,
-                                    "value": 0.15
-                                  },
-                                  {
-                                    "derivative": 0.0,
-                                    "location": 0.2,
-                                    "value": 0.18
-                                  }
-                                ]
-                              }
-                            },
-                            {
-                              "derivative": 0.0,
-                              "location": 0.7,
-                              "value": 0.42000002
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "derivative": 0.0,
-                        "location": 0.45,
-                        "value": {
-                          "coordinate": "chaosawakens:mining_paradise/land/ridges_folded",
-                          "points": [
-                            {
-                              "derivative": 0.0,
-                              "location": -0.7,
-                              "value": {
-                                "coordinate": "chaosawakens:mining_paradise/land/ridges",
-                                "points": [
-                                  {
-                                    "derivative": 0.0,
-                                    "location": -0.2,
-                                    "value": 0.15
-                                  },
-                                  {
-                                    "derivative": 0.0,
-                                    "location": 0.2,
-                                    "value": 0.18
-                                  }
-                                ]
-                              }
-                            },
-                            {
-                              "derivative": 0.0,
-                              "location": -0.15,
-                              "value": 0.22
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "derivative": 0.0,
-                        "location": 0.55,
-                        "value": {
-                          "coordinate": "chaosawakens:mining_paradise/land/ridges_folded",
-                          "points": [
-                            {
-                              "derivative": 0.0,
-                              "location": -0.7,
-                              "value": {
-                                "coordinate": "chaosawakens:mining_paradise/land/ridges",
-                                "points": [
-                                  {
-                                    "derivative": 0.0,
-                                    "location": -0.2,
-                                    "value": 0.15
-                                  },
-                                  {
-                                    "derivative": 0.0,
-                                    "location": 0.2,
-                                    "value": 0.18
-                                  }
-                                ]
-                              }
-                            },
-                            {
-                              "derivative": 0.0,
-                              "location": -0.15,
-                              "value": 0.22
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "derivative": 0.0,
-                        "location": 0.58,
-                        "value": 0.18
-                      }
-                    ]
-                  }
-                },
-                {
-                  "derivative": 0.0,
-                  "location": 0.1,
-                  "value": {
-                    "coordinate": "chaosawakens:mining_paradise/land/erosion",
-                    "points": [
-                      {
-                        "derivative": 0.0,
-                        "location": -0.6,
-                        "value": {
-                          "coordinate": "chaosawakens:mining_paradise/land/ridges",
-                          "points": [
-                            {
-                              "derivative": 0.0,
-                              "location": -0.2,
                               "value": 0.12
                             },
                             {
@@ -1574,6 +1314,266 @@
                         "derivative": 0.0,
                         "location": 0.58,
                         "value": 0.16
+                      }
+                    ]
+                  }
+                },
+                {
+                  "derivative": 0.0,
+                  "location": 0.1,
+                  "value": {
+                    "coordinate": "chaosawakens:mining_paradise/land/erosion",
+                    "points": [
+                      {
+                        "derivative": 0.0,
+                        "location": -0.6,
+                        "value": {
+                          "coordinate": "chaosawakens:mining_paradise/land/ridges",
+                          "points": [
+                            {
+                              "derivative": 0.0,
+                              "location": -0.2,
+                              "value": 0.15
+                            },
+                            {
+                              "derivative": 0.0,
+                              "location": 0.2,
+                              "value": 0.18
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0.0,
+                        "location": -0.5,
+                        "value": {
+                          "coordinate": "chaosawakens:mining_paradise/land/ridges",
+                          "points": [
+                            {
+                              "derivative": 0.0,
+                              "location": -0.05,
+                              "value": 0.15
+                            },
+                            {
+                              "derivative": 0.0,
+                              "location": 0.05,
+                              "value": 0.19
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0.0,
+                        "location": -0.35,
+                        "value": {
+                          "coordinate": "chaosawakens:mining_paradise/land/ridges",
+                          "points": [
+                            {
+                              "derivative": 0.0,
+                              "location": -0.2,
+                              "value": 0.15
+                            },
+                            {
+                              "derivative": 0.0,
+                              "location": 0.2,
+                              "value": 0.18
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0.0,
+                        "location": -0.25,
+                        "value": {
+                          "coordinate": "chaosawakens:mining_paradise/land/ridges",
+                          "points": [
+                            {
+                              "derivative": 0.0,
+                              "location": -0.2,
+                              "value": 0.15
+                            },
+                            {
+                              "derivative": 0.0,
+                              "location": 0.2,
+                              "value": 0.18
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0.0,
+                        "location": -0.1,
+                        "value": {
+                          "coordinate": "chaosawakens:mining_paradise/land/ridges",
+                          "points": [
+                            {
+                              "derivative": 0.0,
+                              "location": -0.05,
+                              "value": 0.19
+                            },
+                            {
+                              "derivative": 0.0,
+                              "location": 0.05,
+                              "value": 0.15
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0.0,
+                        "location": 0.03,
+                        "value": {
+                          "coordinate": "chaosawakens:mining_paradise/land/ridges",
+                          "points": [
+                            {
+                              "derivative": 0.0,
+                              "location": -0.2,
+                              "value": 0.15
+                            },
+                            {
+                              "derivative": 0.0,
+                              "location": 0.2,
+                              "value": 0.18
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0.0,
+                        "location": 0.05,
+                        "value": {
+                          "coordinate": "chaosawakens:mining_paradise/land/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.0,
+                              "location": 0.45,
+                              "value": {
+                                "coordinate": "chaosawakens:mining_paradise/land/ridges",
+                                "points": [
+                                  {
+                                    "derivative": 0.0,
+                                    "location": -0.2,
+                                    "value": 0.15
+                                  },
+                                  {
+                                    "derivative": 0.0,
+                                    "location": 0.2,
+                                    "value": 0.18
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "derivative": 0.0,
+                              "location": 0.7,
+                              "value": 0.42000002
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0.0,
+                        "location": 0.4,
+                        "value": {
+                          "coordinate": "chaosawakens:mining_paradise/land/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.0,
+                              "location": 0.45,
+                              "value": {
+                                "coordinate": "chaosawakens:mining_paradise/land/ridges",
+                                "points": [
+                                  {
+                                    "derivative": 0.0,
+                                    "location": -0.2,
+                                    "value": 0.15
+                                  },
+                                  {
+                                    "derivative": 0.0,
+                                    "location": 0.2,
+                                    "value": 0.18
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "derivative": 0.0,
+                              "location": 0.7,
+                              "value": 0.42000002
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0.0,
+                        "location": 0.45,
+                        "value": {
+                          "coordinate": "chaosawakens:mining_paradise/land/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.0,
+                              "location": -0.7,
+                              "value": {
+                                "coordinate": "chaosawakens:mining_paradise/land/ridges",
+                                "points": [
+                                  {
+                                    "derivative": 0.0,
+                                    "location": -0.2,
+                                    "value": 0.15
+                                  },
+                                  {
+                                    "derivative": 0.0,
+                                    "location": 0.2,
+                                    "value": 0.18
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "derivative": 0.0,
+                              "location": -0.15,
+                              "value": 0.22
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0.0,
+                        "location": 0.55,
+                        "value": {
+                          "coordinate": "chaosawakens:mining_paradise/land/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.0,
+                              "location": -0.7,
+                              "value": {
+                                "coordinate": "chaosawakens:mining_paradise/land/ridges",
+                                "points": [
+                                  {
+                                    "derivative": 0.0,
+                                    "location": -0.2,
+                                    "value": 0.15
+                                  },
+                                  {
+                                    "derivative": 0.0,
+                                    "location": 0.2,
+                                    "value": 0.18
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "derivative": 0.0,
+                              "location": -0.15,
+                              "value": 0.22
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0.0,
+                        "location": 0.58,
+                        "value": 0.18
                       }
                     ]
                   }

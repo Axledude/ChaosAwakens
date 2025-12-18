@@ -1,9 +1,13 @@
 package io.github.chaosawakens.common.worldgen.chunk_gen.chunk;
 
+import com.google.common.base.Supplier;
+import com.google.common.base.Suppliers;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
@@ -11,16 +15,21 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.blending.Blender;
+import org.apache.commons.lang3.mutable.MutableObject;
 import org.jetbrains.annotations.NotNull;
 
+import javax.annotation.Nullable;
 import java.util.OptionalInt;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
+import java.util.function.Predicate;
 
 public class OptimizedNoiseBasedChunkGenerator extends NoiseBasedChunkGenerator {
 
@@ -110,11 +119,6 @@ public class OptimizedNoiseBasedChunkGenerator extends NoiseBasedChunkGenerator 
 
         noisechunk.stopInterpolation();
         return targetChunkAccess;
-    }
-
-    @Override
-    public @NotNull NoiseColumn getBaseColumn(int targetX, int targetZ, LevelHeightAccessor heightInfo, RandomState rand) {
-        return super.getBaseColumn(targetX, targetZ, heightInfo, rand);
     }
 
     @Override

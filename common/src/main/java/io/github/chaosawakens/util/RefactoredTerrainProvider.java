@@ -334,6 +334,7 @@ public class RefactoredTerrainProvider {
         // pvValue = continentalnessOffset / (PV_SCALE_FACTOR * scaledContinentalnessEffect) - PV_SCALE_OFFSET
         return continentalnessOffset / (PV_SCALE_FACTOR * scaledContinentalnessEffect) - PV_SCALE_OFFSET;
     }
+
     /**
      * Builds a spline for erosion-based terrain offsets, incorporating mountain ridges.
      */
