@@ -46,6 +46,11 @@ subprojects {
         mavenCentral()
 
         maven {
+            name = "Meme Man Maven"
+            url = "https://dl.cloudsmith.io/public/meme-man-mods/nexus/maven/"
+        }
+
+        maven {
             name = "Spongepowered Maven"
             url = "https://repo.spongepowered.org/repository/maven-public/"
         }

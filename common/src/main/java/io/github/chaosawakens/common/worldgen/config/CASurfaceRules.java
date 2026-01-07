@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.placement.CaveSurface;
 
 import static net.minecraft.world.level.levelgen.SurfaceRules.abovePreliminarySurface;
 import static net.minecraft.world.level.levelgen.SurfaceRules.hole;
@@ -43,7 +44,10 @@ public class CASurfaceRules {
                                             SurfaceRules.not(SurfaceRules.hole()),
                                             SurfaceRules.ifTrue(
                                                 CAConditionSources.AT_ABOVE_WATER_LEVEL,
-                                                CAStateRules.DENSE_GRASS_BLOCK
+                                                    SurfaceRules.ifTrue(
+                                                            SurfaceRules.stoneDepthCheck(0,false, CaveSurface.FLOOR),
+                                                            CAStateRules.DENSE_GRASS_BLOCK
+                                                    )
                                             )
                                     ),
                                     SurfaceRules.ifTrue(

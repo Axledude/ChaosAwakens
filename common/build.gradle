@@ -16,6 +16,7 @@ minecraft {
 
 dependencies {
     // Base
+    implementation("com.mememan:nexus-common-${minecraft_version}:${nexus_version}")
     compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
     compileOnly group: 'io.github.llamalad7', name: 'mixinextras-common', version: mixinextras_version
 }

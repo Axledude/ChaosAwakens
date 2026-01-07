@@ -11,6 +11,7 @@ base {
 
 dependencies {
     // Base
+    modImplementation("com.mememan:nexus-fabric-${minecraft_version}:${nexus_version}")
     minecraft("com.mojang:minecraft:${minecraft_version}")
     mappings(loom.layered() {
         officialMojangMappings()

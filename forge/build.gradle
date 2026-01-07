@@ -103,6 +103,7 @@ jarJar.enable()
 
 dependencies {
     // Base
+    implementation fg.deobf("com.mememan:nexus-forge-${minecraft_version}:${nexus_version}")
     minecraft("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
     annotationProcessor("org.spongepowered:mixin:${mixin_version}:processor")
 
