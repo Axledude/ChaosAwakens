@@ -44,9 +44,15 @@ public class CASurfaceRules {
                                             SurfaceRules.not(SurfaceRules.hole()),
                                             SurfaceRules.ifTrue(
                                                 CAConditionSources.AT_ABOVE_WATER_LEVEL,
-                                                    SurfaceRules.ifTrue(
-                                                            SurfaceRules.stoneDepthCheck(0,false, CaveSurface.FLOOR),
-                                                            CAStateRules.DENSE_GRASS_BLOCK
+                                                    SurfaceRules.sequence(
+                                                            SurfaceRules.ifTrue(
+                                                                    new DenseDirtUnderSurface(4),
+                                                                    CAStateRules.DENSE_DIRT
+                                                            ),
+                                                                    SurfaceRules.ifTrue(
+                                                                    SurfaceRules.stoneDepthCheck(0,false, CaveSurface.FLOOR),
+                                                                    CAStateRules.DENSE_GRASS_BLOCK
+                                                            )
                                                     )
                                             )
                                     ),
@@ -74,36 +80,40 @@ public class CASurfaceRules {
         public static final SurfaceRules.RuleSource GLOOMSTONE = SurfaceRules.state(CABlocks.GLOOMSTONE.get().defaultBlockState());
     }
 
+    public record DenseDirtUnderSurface(int layers) implements SurfaceRules.ConditionSource {
 
-    public record DenseDirtUnderSurface(BlockState current, BlockState blockToPlace, int layers) implements SurfaceRules.RuleSource {
-        public static final Codec<DenseDirtUnderSurface> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                BlockState.CODEC.fieldOf("current").forGetter(DenseDirtUnderSurface::current),
-                BlockState.CODEC.fieldOf("block_to_place").forGetter(DenseDirtUnderSurface::blockToPlace),
-                Codec.INT.fieldOf("layers").forGetter(DenseDirtUnderSurface::layers)
-        ).apply(instance, DenseDirtUnderSurface::new));
-        public static final KeyDispatchDataCodec<DenseDirtUnderSurface> KEY_CODEC = KeyDispatchDataCodec.of(CODEC);
+        static final KeyDispatchDataCodec<DenseDirtUnderSurface> CODEC =
+                KeyDispatchDataCodec.of(
+                RecordCodecBuilder.mapCodec(instance ->
+                        instance.group(
+                                Codec.intRange(1, 64)
+                                        .fieldOf("layers")
+                                        .forGetter(DenseDirtUnderSurface::layers)
+                        ).apply(instance, DenseDirtUnderSurface::new)
+                ));
 
+        public static KeyDispatchDataCodec<? extends SurfaceRules.ConditionSource> codecp() {
+            return CODEC;
+        }
 
         @Override
-        public SurfaceRules.SurfaceRule apply(SurfaceRules.Context context) {
-            return (x, y, z) -> {
+        public SurfaceRules.Condition apply(SurfaceRules.Context context) {
+            return () -> {
+                int x = context.blockX;
+                int y = context.blockY;
+                int z = context.blockZ;
+
                 int surfaceY = context.chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
-
-                // Skip air and liquids to avoid caves
-                if (current.isAir()) return current;
-
                 int offset = surfaceY - y;
 
-                // Only replace blocks 1 to N under the surface
-                if (offset >= 1 && offset <= layers) return blockToPlace;
-
-                return current;
+                // True only for blocks 1 to N under the surface
+                return offset >= 1 && offset <= layers;
             };
         }
 
         @Override
-        public KeyDispatchDataCodec<? extends SurfaceRules.RuleSource> codec() {
-            return KEY_CODEC;
+        public KeyDispatchDataCodec<? extends SurfaceRules.ConditionSource> codec() {
+            return CODEC;
         }
     }
 }
