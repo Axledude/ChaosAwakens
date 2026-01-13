@@ -1,19 +1,17 @@
 package io.github.chaosawakens.common.worldgen.config;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.chaosawakens.common.registry.CABlocks;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
+import org.jetbrains.annotations.NotNull;
 
 import static net.minecraft.world.level.levelgen.SurfaceRules.abovePreliminarySurface;
-import static net.minecraft.world.level.levelgen.SurfaceRules.hole;
 
 public class CASurfaceRules {
 
@@ -43,13 +41,13 @@ public class CASurfaceRules {
                                     SurfaceRules.ifTrue(
                                             SurfaceRules.not(SurfaceRules.hole()),
                                             SurfaceRules.ifTrue(
-                                                CAConditionSources.AT_ABOVE_WATER_LEVEL,
+                                                    CAConditionSources.AT_ABOVE_WATER_LEVEL,
                                                     SurfaceRules.sequence(
                                                             SurfaceRules.ifTrue(
                                                                     new DenseDirtUnderSurface(4),
                                                                     CAStateRules.DENSE_DIRT
                                                             ),
-                                                                    SurfaceRules.ifTrue(
+                                                            SurfaceRules.ifTrue(
                                                                     SurfaceRules.stoneDepthCheck(0,false, CaveSurface.FLOOR),
                                                                     CAStateRules.DENSE_GRASS_BLOCK
                                                             )
@@ -81,20 +79,15 @@ public class CASurfaceRules {
     }
 
     public record DenseDirtUnderSurface(int layers) implements SurfaceRules.ConditionSource {
-
-        static final KeyDispatchDataCodec<DenseDirtUnderSurface> CODEC =
+        public static final KeyDispatchDataCodec<DenseDirtUnderSurface> CODEC =
                 KeyDispatchDataCodec.of(
-                RecordCodecBuilder.mapCodec(instance ->
-                        instance.group(
-                                Codec.intRange(1, 64)
-                                        .fieldOf("layers")
-                                        .forGetter(DenseDirtUnderSurface::layers)
-                        ).apply(instance, DenseDirtUnderSurface::new)
-                ));
-
-        public static KeyDispatchDataCodec<? extends SurfaceRules.ConditionSource> codecp() {
-            return CODEC;
-        }
+                        RecordCodecBuilder.mapCodec(instance ->
+                                instance.group(
+                                        Codec.intRange(1, 64)
+                                                .fieldOf("layers")
+                                                .forGetter(DenseDirtUnderSurface::layers)
+                                ).apply(instance, DenseDirtUnderSurface::new)
+                        ));
 
         @Override
         public SurfaceRules.Condition apply(SurfaceRules.Context context) {
@@ -112,7 +105,7 @@ public class CASurfaceRules {
         }
 
         @Override
-        public KeyDispatchDataCodec<? extends SurfaceRules.ConditionSource> codec() {
+        public @NotNull KeyDispatchDataCodec<? extends SurfaceRules.ConditionSource> codec() {
             return CODEC;
         }
     }

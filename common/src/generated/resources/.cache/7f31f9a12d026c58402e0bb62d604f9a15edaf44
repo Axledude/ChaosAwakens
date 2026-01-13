@@ -1,4 +1,4 @@
-// 1.20.1	2026-01-09T10:50:05.0496412	Chaos Awakens Datapack Registries
+// 1.20.1	2026-01-13T14:51:09.9550271	Chaos Awakens Datapack Registries
 2340a4b1d099214775cb456687b1aa902d5c058a data/chaosawakens/damage_type/big_carnivorous_plant.json
 639d3e54d3df69c99f7b7d1571b1fffe8ec5e442 data/chaosawakens/damage_type/thorny_sun.json
 8e7156fa517088a7200f946dfe69c9af7553f5eb data/chaosawakens/dimension/mining_paradise.json
@@ -145,6 +145,7 @@ dee3d1cb549513644a534b3d41b89380ace745a2 data/chaosawakens/worldgen/noise/mining
 6d3163b5d765c759b3dbf6f993342db056dfaea9 data/chaosawakens/worldgen/noise/mining_paradise/spaghetti_roughness.json
 dee3d1cb549513644a534b3d41b89380ace745a2 data/chaosawakens/worldgen/noise/mining_paradise/spaghetti_roughness_modulator.json
 50956e75677f498365f09c173c61c2f1aaa9d89a data/chaosawakens/worldgen/noise/mining_paradise/surface.json
+8553b8ebaaacb849f64a41e0c62aa6cb12dcf9f3 data/chaosawakens/worldgen/noise_settings/mining_paradise.json
 8a049893da2011e932a89dd93ea210506402ff49 data/chaosawakens/worldgen/placed_feature/alstroemeriat_patch.json
 8df5ff9cf98720821e979d9ff20c46c5f9f51313 data/chaosawakens/worldgen/placed_feature/big_carnivorous_plant_patch.json
 d96b9c4acdc1e9f082005988825cb724022ec4ec data/chaosawakens/worldgen/placed_feature/black_crystal_growth_patch.json
