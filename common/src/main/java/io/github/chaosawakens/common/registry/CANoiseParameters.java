@@ -36,9 +36,8 @@ public class CANoiseParameters {
     public static final Supplier<ResourceKey<NormalNoise.NoiseParameters>> NOODLE_RIDGE_B = registerNoiseParameter("mining_paradise/noodle_ridge_b", () -> new NormalNoise.NoiseParameters(-7, 1.0));
     public static final Supplier<ResourceKey<NormalNoise.NoiseParameters>> NOODLE_THICKNESS = registerNoiseParameter("mining_paradise/noodle_thickness", () -> new NormalNoise.NoiseParameters(-8, 1.0));
 
-    public static final Supplier<ResourceKey<NormalNoise.NoiseParameters>> PILLAR = registerNoiseParameter("mining_paradise/pillar", () -> new NormalNoise.NoiseParameters(-7, 1.0, 1.0));
-    public static final Supplier<ResourceKey<NormalNoise.NoiseParameters>> PILLAR_RARENESS = registerNoiseParameter("mining_paradise/pillar_rareness", () -> new NormalNoise.NoiseParameters(-8, 1.0));
-    public static final Supplier<ResourceKey<NormalNoise.NoiseParameters>> PILLAR_THICKNESS = registerNoiseParameter("mining_paradise/pillar_thickness", () -> new NormalNoise.NoiseParameters(-8, 1.0));
+    public static final Supplier<ResourceKey<NormalNoise.NoiseParameters>> PILLAR = registerNoiseParameter("mining_paradise/pillar", () -> new NormalNoise.NoiseParameters(-6, 1.0, 1.0));
+    public static final Supplier<ResourceKey<NormalNoise.NoiseParameters>> PILLAR_RARENESS = registerNoiseParameter("mining_paradise/pillar_rareness", () -> new NormalNoise.NoiseParameters(-7, 1.0));
 
     public static final Supplier<ResourceKey<NormalNoise.NoiseParameters>> SPAGHETTI_2D = registerNoiseParameter("mining_paradise/spaghetti_2d", () -> new NormalNoise.NoiseParameters(-7, 1.0));
     public static final Supplier<ResourceKey<NormalNoise.NoiseParameters>> SPAGHETTI_2D_ELEVATION = registerNoiseParameter("mining_paradise/spaghetti_2d_elevation", () -> new NormalNoise.NoiseParameters(-8, 1.0));

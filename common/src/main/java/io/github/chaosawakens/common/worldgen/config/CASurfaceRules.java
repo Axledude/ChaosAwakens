@@ -23,14 +23,7 @@ public class CASurfaceRules {
                                     0),
                             VerticalAnchor.absolute(
                                     8)),
-                    SurfaceRules.ifTrue(
-                            SurfaceRules.not(
-                                    SurfaceRules.hole()),
-                            SurfaceRules.ifTrue(
-                                    SurfaceRules.yBlockCheck(
-                                            VerticalAnchor.aboveBottom(
-                                                    1), 1),
-                                    CAStateRules.GLOOMSTONE)));
+                    CAStateRules.GLOOMSTONE);
 
     public static final SurfaceRules.RuleSource ADD_GRASS_BLOCK_TOP =
             SurfaceRules.sequence(
@@ -44,12 +37,12 @@ public class CASurfaceRules {
                                                     CAConditionSources.AT_ABOVE_WATER_LEVEL,
                                                     SurfaceRules.sequence(
                                                             SurfaceRules.ifTrue(
-                                                                    new DenseDirtUnderSurface(4),
-                                                                    CAStateRules.DENSE_DIRT
+                                                                    new DenseDirtUnderSurface(1),
+                                                                    CAStateRules.DENSE_GRASS_BLOCK
                                                             ),
                                                             SurfaceRules.ifTrue(
-                                                                    SurfaceRules.stoneDepthCheck(0,false, CaveSurface.FLOOR),
-                                                                    CAStateRules.DENSE_GRASS_BLOCK
+                                                                    new DenseDirtUnderSurface(5),
+                                                                    CAStateRules.DENSE_DIRT
                                                             )
                                                     )
                                             )
@@ -61,6 +54,14 @@ public class CASurfaceRules {
                             )
                     )
             );
+    public static final SurfaceRules.RuleSource ADD_BEDROCK_LAYER =
+            SurfaceRules.ifTrue(
+                    SurfaceRules.verticalGradient(
+                            "bedrock_floor",
+                            VerticalAnchor.bottom(),
+                            VerticalAnchor.aboveBottom(5)),
+                    CASurfaceRules.CAStateRules.BEDROCK);
+
 
     public static class CAConditionSources {
         // General
@@ -97,7 +98,7 @@ public class CASurfaceRules {
                 int z = context.blockZ;
 
                 int surfaceY = context.chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
-                int offset = surfaceY - y;
+                int offset = (surfaceY + 1) - y ;
 
                 // True only for blocks 1 to N under the surface
                 return offset >= 1 && offset <= layers;

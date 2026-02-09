@@ -152,9 +152,9 @@
                               "argument2": {
                                 "type": "minecraft:range_choice",
                                 "input": "chaosawakens:mining_paradise/land/pillars",
-                                "max_exclusive": 0.03,
-                                "min_inclusive": -1.0,
-                                "when_in_range": -1.0,
+                                "max_exclusive": 1.0,
+                                "min_inclusive": 0.0,
+                                "when_in_range": 1.0,
                                 "when_out_of_range": "chaosawakens:mining_paradise/land/pillars"
                               }
                             }
@@ -308,12 +308,31 @@
       }
     }
   },
-  "ore_veins_enabled": true,
+  "ore_veins_enabled": false,
   "sea_level": 92,
   "spawn_target": [],
   "surface_rule": {
     "type": "minecraft:sequence",
     "sequence": [
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:vertical_gradient",
+          "false_at_and_above": {
+            "above_bottom": 5
+          },
+          "random_name": "minecraft:bedrock_floor",
+          "true_at_and_below": {
+            "above_bottom": 0
+          }
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:bedrock"
+          }
+        }
+      },
       {
         "type": "minecraft:condition",
         "if_true": {
@@ -338,29 +357,9 @@
                 }
               },
               "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "minecraft:not",
-                  "invert": {
-                    "type": "minecraft:hole"
-                  }
-                },
-                "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:y_above",
-                    "add_stone_depth": false,
-                    "anchor": {
-                      "above_bottom": 1
-                    },
-                    "surface_depth_multiplier": 1
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "chaosawakens:gloomstone"
-                    }
-                  }
+                "type": "minecraft:block",
+                "result_state": {
+                  "Name": "chaosawakens:gloomstone"
                 }
               }
             },
@@ -398,23 +397,7 @@
                                 "type": "minecraft:condition",
                                 "if_true": {
                                   "type": "chaosawakens:dense_dirt_rule",
-                                  "layers": 4
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "chaosawakens:dense_dirt"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:stone_depth",
-                                  "add_surface_depth": false,
-                                  "offset": 0,
-                                  "secondary_depth_range": 0,
-                                  "surface_type": "floor"
+                                  "layers": 1
                                 },
                                 "then_run": {
                                   "type": "minecraft:block",
@@ -423,6 +406,19 @@
                                     "Properties": {
                                       "snowy": "false"
                                     }
+                                  }
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "chaosawakens:dense_dirt_rule",
+                                  "layers": 5
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": {
+                                    "Name": "chaosawakens:dense_dirt"
                                   }
                                 }
                               }
@@ -480,29 +476,9 @@
                 }
               },
               "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "minecraft:not",
-                  "invert": {
-                    "type": "minecraft:hole"
-                  }
-                },
-                "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:y_above",
-                    "add_stone_depth": false,
-                    "anchor": {
-                      "above_bottom": 1
-                    },
-                    "surface_depth_multiplier": 1
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "chaosawakens:gloomstone"
-                    }
-                  }
+                "type": "minecraft:block",
+                "result_state": {
+                  "Name": "chaosawakens:gloomstone"
                 }
               }
             },
@@ -540,23 +516,7 @@
                                 "type": "minecraft:condition",
                                 "if_true": {
                                   "type": "chaosawakens:dense_dirt_rule",
-                                  "layers": 4
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "chaosawakens:dense_dirt"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:stone_depth",
-                                  "add_surface_depth": false,
-                                  "offset": 0,
-                                  "secondary_depth_range": 0,
-                                  "surface_type": "floor"
+                                  "layers": 1
                                 },
                                 "then_run": {
                                   "type": "minecraft:block",
@@ -565,6 +525,19 @@
                                     "Properties": {
                                       "snowy": "false"
                                     }
+                                  }
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "chaosawakens:dense_dirt_rule",
+                                  "layers": 5
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": {
+                                    "Name": "chaosawakens:dense_dirt"
                                   }
                                 }
                               }
@@ -622,29 +595,9 @@
                 }
               },
               "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "minecraft:not",
-                  "invert": {
-                    "type": "minecraft:hole"
-                  }
-                },
-                "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:y_above",
-                    "add_stone_depth": false,
-                    "anchor": {
-                      "above_bottom": 1
-                    },
-                    "surface_depth_multiplier": 1
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "chaosawakens:gloomstone"
-                    }
-                  }
+                "type": "minecraft:block",
+                "result_state": {
+                  "Name": "chaosawakens:gloomstone"
                 }
               }
             },
@@ -682,23 +635,7 @@
                                 "type": "minecraft:condition",
                                 "if_true": {
                                   "type": "chaosawakens:dense_dirt_rule",
-                                  "layers": 4
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "chaosawakens:dense_dirt"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:stone_depth",
-                                  "add_surface_depth": false,
-                                  "offset": 0,
-                                  "secondary_depth_range": 0,
-                                  "surface_type": "floor"
+                                  "layers": 1
                                 },
                                 "then_run": {
                                   "type": "minecraft:block",
@@ -707,6 +644,19 @@
                                     "Properties": {
                                       "snowy": "false"
                                     }
+                                  }
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "chaosawakens:dense_dirt_rule",
+                                  "layers": 5
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": {
+                                    "Name": "chaosawakens:dense_dirt"
                                   }
                                 }
                               }
@@ -764,29 +714,9 @@
                 }
               },
               "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "minecraft:not",
-                  "invert": {
-                    "type": "minecraft:hole"
-                  }
-                },
-                "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:y_above",
-                    "add_stone_depth": false,
-                    "anchor": {
-                      "above_bottom": 1
-                    },
-                    "surface_depth_multiplier": 1
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "chaosawakens:gloomstone"
-                    }
-                  }
+                "type": "minecraft:block",
+                "result_state": {
+                  "Name": "chaosawakens:gloomstone"
                 }
               }
             },
@@ -824,23 +754,7 @@
                                 "type": "minecraft:condition",
                                 "if_true": {
                                   "type": "chaosawakens:dense_dirt_rule",
-                                  "layers": 4
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "chaosawakens:dense_dirt"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:stone_depth",
-                                  "add_surface_depth": false,
-                                  "offset": 0,
-                                  "secondary_depth_range": 0,
-                                  "surface_type": "floor"
+                                  "layers": 1
                                 },
                                 "then_run": {
                                   "type": "minecraft:block",
@@ -849,6 +763,19 @@
                                     "Properties": {
                                       "snowy": "false"
                                     }
+                                  }
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "chaosawakens:dense_dirt_rule",
+                                  "layers": 5
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": {
+                                    "Name": "chaosawakens:dense_dirt"
                                   }
                                 }
                               }
@@ -906,29 +833,9 @@
                 }
               },
               "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "minecraft:not",
-                  "invert": {
-                    "type": "minecraft:hole"
-                  }
-                },
-                "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:y_above",
-                    "add_stone_depth": false,
-                    "anchor": {
-                      "above_bottom": 1
-                    },
-                    "surface_depth_multiplier": 1
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "chaosawakens:gloomstone"
-                    }
-                  }
+                "type": "minecraft:block",
+                "result_state": {
+                  "Name": "chaosawakens:gloomstone"
                 }
               }
             },
@@ -966,23 +873,7 @@
                                 "type": "minecraft:condition",
                                 "if_true": {
                                   "type": "chaosawakens:dense_dirt_rule",
-                                  "layers": 4
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "chaosawakens:dense_dirt"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:stone_depth",
-                                  "add_surface_depth": false,
-                                  "offset": 0,
-                                  "secondary_depth_range": 0,
-                                  "surface_type": "floor"
+                                  "layers": 1
                                 },
                                 "then_run": {
                                   "type": "minecraft:block",
@@ -991,6 +882,19 @@
                                     "Properties": {
                                       "snowy": "false"
                                     }
+                                  }
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "chaosawakens:dense_dirt_rule",
+                                  "layers": 5
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": {
+                                    "Name": "chaosawakens:dense_dirt"
                                   }
                                 }
                               }
@@ -1029,7 +933,7 @@
         "if_true": {
           "type": "minecraft:biome",
           "biome_is": [
-            "chaosawakens:dense_mountains"
+            "chaosawakens:stalagmite_valley"
           ]
         },
         "then_run": {
@@ -1045,49 +949,10 @@
             }
           },
           "then_run": {
-            "type": "minecraft:condition",
-            "if_true": {
-              "type": "minecraft:not",
-              "invert": {
-                "type": "minecraft:hole"
-              }
-            },
-            "then_run": {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:y_above",
-                "add_stone_depth": false,
-                "anchor": {
-                  "above_bottom": 1
-                },
-                "surface_depth_multiplier": 1
-              },
-              "then_run": {
-                "type": "minecraft:block",
-                "result_state": {
-                  "Name": "chaosawakens:gloomstone"
-                }
-              }
+            "type": "minecraft:block",
+            "result_state": {
+              "Name": "chaosawakens:gloomstone"
             }
-          }
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:vertical_gradient",
-          "false_at_and_above": {
-            "above_bottom": 5
-          },
-          "random_name": "minecraft:bedrock_floor",
-          "true_at_and_below": {
-            "above_bottom": 0
-          }
-        },
-        "then_run": {
-          "type": "minecraft:block",
-          "result_state": {
-            "Name": "minecraft:bedrock"
           }
         }
       }

@@ -243,18 +243,16 @@ public class CADensityFunctions { // Needed so that Vanilla datapacks don't dire
     public static final Supplier<ResourceKey<DensityFunction>> MINING_PARADISE_PILLARS = registerDensityFunction("mining_paradise/land/pillars", b -> () ->
             DensityFunctions.cacheOnce(DensityFunctions.mul(
                     DensityFunctions.add(
-                            DensityFunctions.mul(DensityFunctions.constant(2.0D),
+                            DensityFunctions.mul(DensityFunctions.constant(1.75D),
                                     DensityFunctions.noise(
                                             b.lookup(Registries.NOISE).getOrThrow(CANoiseParameters.PILLAR.get()),
-                                            25.0D, 0.3D)
+                                            5.0D, 0.1D)
                             ),
                             DensityFunctions.mappedNoise(
                                     b.lookup(Registries.NOISE).getOrThrow(CANoiseParameters.PILLAR_RARENESS.get()),
                                     -1.0D, -1.0D)
                     ),
-                    DensityFunctions.mappedNoise(
-                            b.lookup(Registries.NOISE).getOrThrow(CANoiseParameters.PILLAR_THICKNESS.get()),  0.55D, 0.55D)
-                            .cube()
+                    DensityFunctions.add(DensityFunctions.mul(DensityFunctions.constant(0.7D).square(), DensityFunctions.constant(0.85D)), DensityFunctions.constant(0.75D)).cube()
             )));
 
     private static Supplier<ResourceKey<DensityFunction>> registerDensityFunction(ResourceLocation id, Function<BootstapContext<DensityFunction>, Supplier<DensityFunction>> dfFunc) {

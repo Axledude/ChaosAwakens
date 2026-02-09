@@ -70,7 +70,7 @@ public class MiningParadiseDimensionConfig implements DimensionLevelStemConfig {
                 92,  // sea level
                 false,  // disableMobGeneration
                 true,   // aquifersEnabled
-                true,   // oreVeinsEnabled
+                false,   // oreVeinsEnabled
                 false   // useLegacyRandomSource
         );
     }
@@ -89,18 +89,18 @@ public class MiningParadiseDimensionConfig implements DimensionLevelStemConfig {
 
     public static SurfaceRules.RuleSource createMiningParadiseSurfaceRules() {
         // Order is important here: bottom to top
+
         SurfaceRules.RuleSource defaultSurfaceRuleSource = SurfaceRules.sequence(CASurfaceRules.ADD_GLOOMSTONE_LAYER, CASurfaceRules.ADD_GRASS_BLOCK_TOP);
         SurfaceRules.RuleSource stalagmiteValleySurfaceRuleSource = CASurfaceRules.ADD_GLOOMSTONE_LAYER;
 
-        SurfaceRules.RuleSource stalagmiteValleyRuleSource = SurfaceRules.ifTrue(SurfaceRules.isBiome(CABiomes.DENSE_MOUNTAINS.get()), stalagmiteValleySurfaceRuleSource);
+        SurfaceRules.RuleSource stalagmiteValleyRuleSource = SurfaceRules.ifTrue(SurfaceRules.isBiome(CABiomes.STALAGMITE_VALLEY.get()), stalagmiteValleySurfaceRuleSource);
         SurfaceRules.RuleSource denseMountainsRuleSource = SurfaceRules.ifTrue(SurfaceRules.isBiome(CABiomes.DENSE_MOUNTAINS.get()), defaultSurfaceRuleSource);
         SurfaceRules.RuleSource densePlainsRuleSource = SurfaceRules.ifTrue(SurfaceRules.isBiome(CABiomes.DENSE_PLAINS.get()), defaultSurfaceRuleSource);
         SurfaceRules.RuleSource densewoodForestRuleSource = SurfaceRules.ifTrue(SurfaceRules.isBiome(CABiomes.DENSEWOOD_FOREST.get()), defaultSurfaceRuleSource);
         SurfaceRules.RuleSource mesozoicJungleRuleSource = SurfaceRules.ifTrue(SurfaceRules.isBiome(CABiomes.MESOZOIC_JUNGLE.get()), defaultSurfaceRuleSource);
         SurfaceRules.RuleSource ginkgoForestRuleSource = SurfaceRules.ifTrue(SurfaceRules.isBiome(CABiomes.GINKGO_FOREST.get()), defaultSurfaceRuleSource);
-        SurfaceRules.RuleSource bedrockFloorRuleSource = SurfaceRules.ifTrue(SurfaceRules.verticalGradient("bedrock_floor", VerticalAnchor.bottom(), VerticalAnchor.aboveBottom(5)), CASurfaceRules.CAStateRules.BEDROCK);
 
-        return SurfaceRules.sequence(densewoodForestRuleSource, densePlainsRuleSource, mesozoicJungleRuleSource, ginkgoForestRuleSource, denseMountainsRuleSource, stalagmiteValleyRuleSource, bedrockFloorRuleSource);
+        return SurfaceRules.sequence(CASurfaceRules.ADD_BEDROCK_LAYER, densewoodForestRuleSource, densePlainsRuleSource, mesozoicJungleRuleSource, ginkgoForestRuleSource, denseMountainsRuleSource, stalagmiteValleyRuleSource);
     }
 
     protected static NoiseRouter createMiningParadiseNoiseRouter(BootstapContext<NoiseGeneratorSettings> regCtx) {
@@ -187,9 +187,9 @@ public class MiningParadiseDimensionConfig implements DimensionLevelStemConfig {
                                                                                                                                 spaghettiRoughness)),
                                                                                                 DensityFunctions.rangeChoice(
                                                                                                         pillars,
-                                                                                                        -1,
-                                                                                                        0.03,
-                                                                                                        DensityFunctions.constant(-1),
+                                                                                                        0,
+                                                                                                        1,
+                                                                                                        DensityFunctions.constant(1),
                                                                                                         pillars)
                                                                                         ))
                                                                         ))

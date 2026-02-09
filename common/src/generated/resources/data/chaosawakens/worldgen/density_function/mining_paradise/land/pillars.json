@@ -6,12 +6,12 @@
       "type": "minecraft:add",
       "argument1": {
         "type": "minecraft:mul",
-        "argument1": 2.0,
+        "argument1": 1.75,
         "argument2": {
           "type": "minecraft:noise",
           "noise": "chaosawakens:mining_paradise/pillar",
-          "xz_scale": 25.0,
-          "y_scale": 0.3
+          "xz_scale": 5.0,
+          "y_scale": 0.1
         }
       },
       "argument2": {
@@ -33,15 +33,13 @@
       "type": "minecraft:cube",
       "argument": {
         "type": "minecraft:add",
-        "argument1": 0.55,
+        "argument1": 0.75,
         "argument2": {
           "type": "minecraft:mul",
-          "argument1": 0.0,
+          "argument1": 0.85,
           "argument2": {
-            "type": "minecraft:noise",
-            "noise": "chaosawakens:mining_paradise/pillar_thickness",
-            "xz_scale": 1.0,
-            "y_scale": 1.0
+            "type": "minecraft:square",
+            "argument": 0.7
           }
         }
       }
